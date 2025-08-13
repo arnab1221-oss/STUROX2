@@ -1,0 +1,22 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Order Details</h2>
+  <form method="post" class="form">
+    <label>Black &amp; White page(s) <input type="number" name="bw_pages" value="0" min="0" step="1" oninput="calcTotal()"></label>
+    <label>Colour page(s) <input type="number" name="color_pages" value="0" min="0" step="1" oninput="calcTotal()"></label>
+    <div class="total">Total: Rs. <span id="total">0</span></div>
+    <label class="checkbox"><input type="checkbox" id="ok"> I confirm and go to payment details.</label>
+    <button class="btn" onclick="return document.getElementById('ok').checked" type="submit">Continue to Payment</button>
+  </form>
+</section>
+<script>
+function calcTotal(){
+  const bw = parseInt(document.querySelector('[name=bw_pages]').value||0);
+  const color = parseInt(document.querySelector('[name=color_pages]').value||0);
+  document.getElementById('total').innerText = (bw*1 + color*3);
+}
+calcTotal();
+</script>
+{% endblock %}

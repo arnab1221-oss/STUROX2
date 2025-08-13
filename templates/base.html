@@ -1,0 +1,38 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STUROX</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="bg-anim"></div>
+<header>
+  <div class="logo">STUROX</div>
+  <nav>
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('print_details') }}">Print Details</a>
+    <a href="{{ url_for('upload') }}">Upload Files</a>
+    <a href="{{ url_for('delivery') }}">Delivery Point</a>
+    <a href="{{ url_for('order_details') }}">Order Details</a>
+    <a href="{{ url_for('payment') }}">Payment</a>
+  </nav>
+</header>
+<main>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div class="flash">{% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>
+  <div>Contact: <a href="mailto:{{ contact_email if contact_email else 'sturox528@gmail.com' }}">{{ contact_email if contact_email else 'sturox528@gmail.com' }}</a></div>
+  <div>WhatsApp:
+    <a href="https://wa.me/8972548589">8972548589</a>,
+    <a href="https://wa.me/7044111285">7044111285</a>,
+    <a href="https://wa.me/6289278035">6289278035</a>
+  </div>
+</footer>
+</body>
+</html>

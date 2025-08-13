@@ -1,0 +1,37 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Orders (Admin)</h2>
+  <p>Use <code>/admin?key=YOUR_SECRET</code> to access. Current secret is what you set in ENV.</p>
+  <div class="table">
+    <div class="row head">
+      <div>ID</div><div>When</div><div>Name</div><div>Roll</div>
+      <div>WhatsApp</div><div>Address</div><div>Pincode</div>
+      <div>B/W</div><div>Colour</div><div>Total</div><div>Method</div><div>Status</div><div>Files</div><div>Receipt</div>
+    </div>
+    {% for r in rows %}
+    <div class="row">
+      <div>{{ r['id'] }}</div>
+      <div>{{ r['created_at'] }}</div>
+      <div>{{ r['name'] }}</div>
+      <div>{{ r['roll_section'] }}</div>
+      <div>{{ r['whatsapp'] }}</div>
+      <div>{{ r['full_address'] }}</div>
+      <div>{{ r['pincode'] }}</div>
+      <div>{{ r['bw_pages'] }}</div>
+      <div>{{ r['color_pages'] }}</div>
+      <div>₹{{ r['total_price'] }}</div>
+      <div>{{ r['payment_method'] }}</div>
+      <div>{{ r['payment_status'] }}</div>
+      <div>
+        {% for p in r['files_list'] %}
+          <a href="{{ url_for('dl', filename=p.split('/')[-1], key=secret) }}">file</a>{% if not loop.last %}, {% endif %}
+        {% endfor %}
+      </div>
+      <div>{% if r['payment_receipt'] %}<a href="{{ url_for('dl', filename=r['payment_receipt'].split('/')[-1], key=secret) }}">receipt</a>{% else %}-{% endif %}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

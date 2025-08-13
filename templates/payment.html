@@ -1,0 +1,23 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Payment Details</h2>
+  <p>UPI ID: <strong>{{ upi_id }}</strong></p>
+  <p>Total to pay: <strong>Rs. {{ amount }}</strong></p>
+  <div class="qr"><img src="{{ url_for('static', filename='images/qr_phonepe.jpeg') }}" alt="UPI QR" /></div>
+  <p><a class="btn" href="{{ upi_link }}">Pay now (opens UPI app)</a></p>
+  <hr>
+  <form method="post" enctype="multipart/form-data" class="form">
+    <label>Payment Method
+      <select name="payment_method">
+        <option value="UPI" selected>UPI</option>
+        <option value="COD">Cash on Delivery</option>
+      </select>
+    </label>
+    <label>UPI Note / Transaction Ref (optional) <input type="text" name="upi_note"></label>
+    <label>Upload payment receipt (optional) <input type="file" name="receipt"></label>
+    <button class="btn" type="submit">Submit Order</button>
+  </form>
+</section>
+{% endblock %}

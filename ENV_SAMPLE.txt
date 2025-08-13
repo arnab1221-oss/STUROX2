@@ -1,0 +1,7 @@
+# Rename this file to .env to override defaults used in app.py
+GMAIL_ADDRESS=sturox528@gmail.com
+GMAIL_APP_PASSWORD=zxea rbhu uunf txwb
+UPI_ID=8972548589@ibl
+UPI_NAME=STUROX
+ADMIN_SECRET=changeme123
+FLASK_SECRET=change-me

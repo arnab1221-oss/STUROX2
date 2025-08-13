@@ -1,0 +1,16 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>“PRINT WITH PERFECTION. PRINT WITH STUROX.”</h1>
+  <p class="lead">
+    We’re <strong>STUROX</strong> — just starting our journey, printing each page with care and dedication.
+    Today, it’s simple prints for you; tomorrow, with your love and support, we aim to create something remarkable.
+    Every order brings us closer to our dream. Let’s grow together.
+  </p>
+  <div class="cta">
+    <a class="btn" href="{{ url_for('print_details') }}">See Print Details</a>
+    <a class="btn outline" href="{{ url_for('upload') }}">Start Order</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Delivery Point</h2>
+  <form method="post" class="form">
+    <label>Name <input type="text" name="address_name" required></label>
+    <label>Whatsapp Number <input type="tel" name="whatsapp" required></label>
+    <label>Full Address <textarea name="full_address" rows="3" required></textarea></label>
+    <label>Pincode <input type="text" name="pincode" required></label>
+    <button class="btn" type="submit">Save &amp; Continue</button>
+  </form>
+</section>
+{% endblock %}

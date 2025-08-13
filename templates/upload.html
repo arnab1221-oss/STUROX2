@@ -1,0 +1,14 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Upload Files</h2>
+  <form method="post" enctype="multipart/form-data" class="form">
+    <label>Your Name <input type="text" name="name" required></label>
+    <label>Roll (or ID) &amp; Section <input type="text" name="roll" required></label>
+    <label>Upload files (PDF, JPG, DOC, etc.) — multiple allowed <input type="file" name="files" multiple required></label>
+    <label class="checkbox"><input type="checkbox" name="confirm"> I have Uploaded the files and want to submit.</label>
+    <button class="btn" type="submit">Save &amp; Continue</button>
+  </form>
+</section>
+{% endblock %}
